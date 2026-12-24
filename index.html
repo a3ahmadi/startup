@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="جنبش، گالری فارسی قالب‌های وب و طرح‌های تعاملی. هر طرح را در مرورگر امتحان کنید.">
+  <title>جنبش | گالری قالب‌های وب</title>
+  <link rel="preload" href="./assets/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوا</a>
+
+  <aside class="notice">
+    <a href="#web?sort=new">✦　قالب‌های تازه به گالری اضافه شدند　←</a>
+    <button aria-label="بستن نوار اطلاع‌رسانی">×</button>
+  </aside>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="جنبش، صفحهٔ اصلی"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>جنبش</a>
+      <button class="menu-toggle secondary-button" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-icon" aria-hidden="true"></span>منو</button>
+      <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
+        <a href="#home">خانه</a>
+        <a href="#web">قالب‌های وب</a>
+        <a href="#motion">پس‌زمینه‌ها</a>
+        <a href="#parts">اجزای رابط</a>
+        <a href="#studio">استودیو</a>
+        <a href="#academy">آکادمی</a>
+      </nav>
+      <div class="tools">
+        <button data-search aria-label="جست‌وجو"></button>
+        <a class="secondary-button" href="#saved" aria-label="ذخیره‌ها"><span data-icon="save"></span><span>ذخیره‌ها</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#home" aria-label="جنبش، صفحهٔ اصلی"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>جنبش</a><p>گالری فارسی قالب‌های وب و طرح‌های تعاملی</p></div>
+      <div><h3>کتابخانه</h3><a href="#web">قالب‌های وب</a><a href="#motion">پس‌زمینه‌ها</a><a href="#dashboard">داشبوردها</a><a href="#parts">اجزای رابط</a><a href="#section">بخش‌های سایت</a></div>
+      <div><h3>کشف طرح‌ها</h3><a href="#web?sort=popular">محبوب‌ترین‌ها</a><a href="#web?sort=new">تازه‌ترین‌ها</a><a href="#categories">همهٔ دسته‌ها</a><a href="#saved">ذخیره‌ها</a></div>
+      <div><h3>جنبش</h3><a href="#about">دربارهٔ جنبش</a><a href="#academy">آکادمی</a><a href="#faq">پرسش‌های متداول</a><a href="#sources">منابع عکس‌ها</a></div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="جست‌وجو در همهٔ طرح‌ها">
+    <div class="search-bar"><span data-icon="search"></span><input type="search" placeholder="جست‌وجوی نام، دسته یا سبک..." aria-label="جست‌وجو در همهٔ طرح‌ها" autofocus><form method="dialog"><button class="icon-button" aria-label="بستن جست‌وجو">×</button></form></div>
+    <div id="matches"></div>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+  <dialog class="demo-dialog" aria-labelledby="demo-title" aria-describedby="demo-description">
+    <div class="demo-header">
+      <div><p class="demo-category"></p><h2 id="demo-title"></h2></div>
+      <form method="dialog"><button class="icon-button" aria-label="بستن دمو" autofocus>×</button></form>
+    </div>
+    <div class="demo-stage" id="demo-stage"></div>
+    <div class="demo-footer">
+      <p id="demo-description"></p>
+      <div class="demo-controls" role="group" aria-label="کنترل‌های دمو"></div>
+    </div>
+  </dialog>
+</body>
+</html>
