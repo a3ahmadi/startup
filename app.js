@@ -3,16 +3,7 @@
   const fa = value => number.format(value);
   const main = document.querySelector('#main');
   const dialog = document.querySelector('.demo-dialog');
-  const stage = dialog.querySelector('.demo-stage');
-  const controls = dialog.querySelector('.demo-controls');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const descriptions = {
-    story: 'نمای اصلی و بخش جزئیات را در این قالب امتحان کن.',
-    motion: 'حرکت تصویر را پخش یا متوقف کن.',
-    tilt: 'با جابه‌جا کردن لغزنده، زاویهٔ دید طرح را تغییر بده.',
-    chart: 'بازهٔ زمانی را عوض کن تا نمودار به‌روز شود. داده‌ها نمونه‌اند.',
-    widget: 'با کنترل داخل پیش‌نمایش کار کن.',
-  };
   const icons = {
     search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
     save: '<path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5z"/>',
@@ -124,7 +115,6 @@
         <h1 id="headline">طراحی وب <em>در حرکت.</em></h1>
         <p class="hero-description">قالب‌های وب، پس‌زمینه‌ها و اجزای تعاملی را کشف کن.</p>
         <div class="hero-actions">
-          <button class="primary-button" data-demo="madar"><span class="play-icon" aria-hidden="true"></span>دیدن دمو</button>
           <a class="secondary-button" href="#web">مرور قالب‌ها <span class="arrow" aria-hidden="true">↙</span></a>
         </div>
       </div>
@@ -240,28 +230,37 @@
     function score(other) {
       return Number(other.category === item.category) * 2 + other.tags.filter(tag => item.tags.includes(tag)).length;
     }
-    const prompt = `یک ${item.summary} فارسی و راست‌چین با نام «${item.title}» طراحی کن. سبک بصری آن ${item.tags.map(tag => categories[tag]).join('، ')} باشد. ${item.kind === 'story' ?
-      `تیتر اصلی «${item.cover[0]}» و دکمهٔ «${item.detail[0]}» را روی تصویر قرار بده. با انتخاب دکمه، نمای نزدیک تصویر و متن «${item.detail[1]}» را نشان بده.` : item.detail[1]}
-    در موبایل چینش را با عرض صفحه تطبیق بده. کنترل‌ها با صفحه‌کلید قابل استفاده باشند و تنظیم کاهش حرکت مرورگر را رعایت کن.`;
+    const prompt = Designs.build(item).prompt;
     main.innerHTML = `<div class="shell page">
       <nav class="crumbs" aria-label="مسیر صفحه"><a href="#home">خانه</a> / <a href="#${group}">${library[group]}</a> / ${item.title}</nav>
-      <section class="detail">
-        <div class="detail-art"><div class="card-media">${preview(item,true)}</div></div>
-        <div>
+      <section class="detail template-details">
+        <div class="live-art">${Viewer.markup()}</div>
+        <div class="template-info">
           <div class="section-title"><h1>${item.title}</h1>${saveButton(item,true)}</div>
           <p>${item.summary}</p>
           <div class="tags">${item.tags.map(tag => `<a href="#home?category=${tag}">${categories[tag]}</a>`).join('')}</div>
-          <p>${item.detail[1]}</p>
-          <div class="actions"><button class="primary-button" data-demo="${item.id}"><span class="play-icon"></span>دیدن دمو</button>
-          <button class="secondary-button" data-copy="link">${icon('share')}کپی لینک</button></div>
-          ${item.tags.includes('web') ? `<a class="studio-link" href="#studio/${item.id}">ویرایش در استودیو ←</a>` : ''}
-          <h2>پرامپت قالب</h2>
-          <p id="prompt">${prompt}</p>
-          <button class="secondary-button" data-copy="prompt">${icon('copy')}کپی پرامپت</button>
+          <div class="actions">
+            <button class="primary-button" data-demo="${item.id}"><span class="play-icon"></span>دیدن دمو</button>
+            <button class="secondary-button" data-copy="link">${icon('share')}کپی لینک</button>
+          </div>
+          <a class="ai-link" href="#edit/${item.id}">✦　ویرایش با هوش مصنوعی　←</a>
+          <div class="resources">
+            <h2>فایل‌های قالب</h2>
+            <a class="secondary-button" href="./downloads/${item.id}.zip" download>↓　دانلود کد کامل (ZIP)</a>
+            <details>
+              <summary>پرامپت قالب</summary>
+              <p id="prompt">${prompt}</p>
+            </details>
+            <button class="secondary-button" data-copy="prompt">${icon('copy')}کپی پرامپت</button>
+            <p>می‌توانی همین دستور را به کلاد، جمنای یا جی‌پی‌تی بدهی. نتیجهٔ هر مدل ممکن است متفاوت باشد. برای داشتن همین طرح، کد کامل را دانلود کن.</p>
+          </div>
+          ${item.tags.includes('web') ? `<a class="studio-link" href="#studio/${item.id}">ویرایش دستی در استودیو ←</a>` : ''}
+          <a class="studio-link" href="#services/${item.id}">درخواست طراحی، بک‌اند یا انتشار ←</a>
         </div>
       </section>
       <h2>طرح‌های مشابه</h2><div class="gallery-grid">${similar.map(card).join('')}</div>
     </div>`;
+    Viewer.mount(main.querySelector('.viewer'), item);
     loadPhotos(main);
   }
 
@@ -362,146 +361,21 @@
     }
   });
 
-  function picture(id) {
-    const image = new Image();
-    image.alt = '';
-    setPhoto(image,find(id));
-    return image;
-  }
-  function addControl(label, onClick) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'secondary-button';
-    button.textContent = label;
-    button.addEventListener('click', onClick);
-    controls.append(button);
-    return button;
-  }
-
-  function showStory(sample) {
-    const caption = document.createElement('div');
-    caption.className = 'demo-caption';
-    caption.setAttribute('aria-live', 'polite');
-    const title = document.createElement('h3');
-    const description = document.createElement('p');
-    caption.append(title, description);
-    stage.append(picture(sample.id), caption);
-
-    const coverButton = addControl('نمای اصلی', () => showScene(false));
-    const detailButton = addControl('دیدن جزئیات', () => showScene(true));
-
-    function showScene(detail) {
-      const [heading, copy] = detail ? sample.detail : sample.cover;
-      title.textContent = heading;
-      description.textContent = copy;
-      stage.classList.toggle('is-detail', detail);
-      coverButton.setAttribute('aria-pressed', !detail);
-      detailButton.setAttribute('aria-pressed', detail);
-    }
-
-    showScene(false);
-  }
-
-  function showMotion(sample) {
-    let playing = !reducedMotion.matches;
-    stage.append(picture(sample.id));
-    const toggle = addControl('', () => {
-      playing = !playing;
-      syncPlayback();
-    });
-
-    function syncPlayback() {
-      stage.classList.toggle('is-paused', !playing);
-      stage.classList.toggle('is-playing', playing);
-      toggle.textContent = playing ? 'توقف حرکت' : 'پخش حرکت';
-    }
-
-    syncPlayback();
-  }
-
-  function showTilt(sample) {
-    const image = picture(sample.id);
-    stage.append(image);
-    const label = document.createElement('label');
-    label.className = 'demo-angle';
-    label.textContent = 'زاویهٔ دید';
-
-    const angle = document.createElement('input');
-    angle.type = 'range';
-    angle.min = '-24';
-    angle.max = '24';
-    angle.value = '0';
-    angle.dir = 'ltr';
-    angle.setAttribute('aria-valuetext', '۰ درجه');
-    angle.addEventListener('input', () => {
-      image.style.setProperty('--angle', `${angle.value}deg`);
-      angle.setAttribute('aria-valuetext', `${number.format(Number(angle.value))} درجه`);
-    });
-
-    label.append(angle);
-    controls.append(label);
-  }
-
-  function showChart() {
-    const weekly = [44, 51, 37, 63, 58, 74, 83];
-    const monthly = [31, 40, 50, 39, 68, 75, 94];
-    const chart = document.createElement('div');
-    chart.className = 'demo-chart';
-    chart.innerHTML = '<p>مجموع فروش نمونه</p><output class="chart-summary" aria-live="polite"></output><div class="chart-bars" aria-hidden="true"></div>';
-    const chartBars = chart.querySelector('.chart-bars');
-    const bars = weekly.map(() => {
-      const bar = document.createElement('span');
-      chartBars.append(bar);
-      return bar;
-    });
-    stage.append(picture('nabz'), chart);
-    const weekButton = addControl('هفته', () => setPeriod(false));
-    const monthButton = addControl('ماه', () => setPeriod(true));
-
-    function setPeriod(isMonthly) {
-      const values = isMonthly ? monthly : weekly;
-      bars.forEach((bar, index) => bar.style.setProperty('--value', `${values[index]}%`));
-      const total = values.reduce((sum, value) => sum + value, 0) * 100000;
-      chart.querySelector('output').textContent = `${number.format(total)} تومان`;
-      weekButton.setAttribute('aria-pressed', !isMonthly);
-      monthButton.setAttribute('aria-pressed', isMonthly);
-    }
-
-    setPeriod(false);
-  }
-
   function openDemo(sample) {
     dialog.querySelector('#demo-title').textContent = sample.title;
     dialog.querySelector('.demo-category').textContent = categories[sample.category];
-    dialog.querySelector('#demo-description').textContent = descriptions[sample.kind];
-    stage.className = 'demo-stage';
-    stage.dataset.kind = sample.kind;
-    stage.replaceChildren();
-    controls.replaceChildren();
-    if (sample.kind === 'story') showStory(sample);
-    if (sample.kind === 'motion') showMotion(sample);
-    if (sample.kind === 'tilt') showTilt(sample);
-    if (sample.kind === 'chart') showChart();
-    if (sample.kind === 'widget') stage.innerHTML = widget(sample, true);
+    dialog.querySelector('.to-detail').href = '#template/'+sample.id;
+    dialog.querySelector('.demo-host').innerHTML = Viewer.markup();
     dialog.showModal();
-    dialog.scrollTop = 0;
+    const previous = main.querySelector('.live-art .viewer')?.dataset.device;
+    Viewer.mount(dialog.querySelector('.viewer'), sample, previous);
   }
-
-
-  stage.addEventListener('click', event => {
-    const btn = event.target.closest('button');
-    if (!btn) return;
-    if (btn.matches('[role=switch]')) {
-      const active = btn.getAttribute('aria-checked') === 'true';
-      btn.setAttribute('aria-checked', !active);
-      btn.closest('.widget').classList.toggle('light', !active);
-    } else {
-      const active = btn.getAttribute('aria-pressed') === 'true';
-      btn.setAttribute('aria-pressed', !active);
-      btn.textContent = active ? 'ذخیرهٔ تغییرات' : 'ذخیره شد ✓';
-    }
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    Viewer.clear(dialog);
+    dialog.querySelector('.demo-host').replaceChildren();
   });
-  dialog.addEventListener('close', () => stage.replaceChildren());
+  dialog.querySelector('.to-detail').onclick = () => dialog.close();
 
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
@@ -512,7 +386,10 @@
   menu.onclick = () => toggleMenu(!nav.classList.contains('is-open'));
   document.querySelector('.notice button').onclick = () => document.querySelector('.notice').hidden = true;
 
+  const workspace = createWorkspace({main, notify, card, find, fa, navigate, saved});
   function navigate() {
+    Viewer.clear(main);
+    workspace.closeDialogs();
     stopAnimation?.();
     filterObserver.disconnect();
     toggleMenu(false);
@@ -533,6 +410,8 @@
     } else if (route === 'studio') {
       studio(samples.find(s => s.id === id && s.tags.includes('web')) || samples[0]);
       title = 'استودیوی جنبش';
+    } else if (['account','edit','services'].includes(route)) {
+      title = workspace.render(route,id);
     } else title = info();
     document.title = title + ' | جنبش';
     const active = sample ? groups.find(key => sample.tags.includes(key)) : route;
@@ -585,7 +464,7 @@
     }
     if (anchor && anchor.hash === location.hash && !event.ctrlKey && !event.metaKey) {
       toggleMenu(false);
-      if (anchor.hash === '#home') window.scrollTo({top:0});
+      window.scrollTo({top:0});
     }
     const button = event.target.closest('button');
     if (!nav.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);
@@ -597,7 +476,7 @@
     if (button.matches('[data-grid],[data-sort],[data-category],[data-page]')) setFilter(button);
   });
   document.addEventListener('keydown', event => {
-    if (dialog.open || search.open) return;
+    if (dialog.open || search.open || document.querySelector('.auth-dialog[open]') || event.target.matches('input, textarea, select')) return;
     if (event.key === 'Escape' && nav.classList.contains('is-open')) {
       toggleMenu(false);
       menu.focus();

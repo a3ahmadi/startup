@@ -9,6 +9,10 @@
   <link rel="preload" href="./assets/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script src="./catalog.js" defer></script>
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./designs.js" defer></script>
+  <script src="./viewer.js" defer></script>
+  <script src="./workspace.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -28,11 +32,13 @@
         <a href="#motion">پس‌زمینه‌ها</a>
         <a href="#parts">اجزای رابط</a>
         <a href="#studio">استودیو</a>
+        <a href="#edit">ویرایش با هوش مصنوعی</a>
         <a href="#academy">آکادمی</a>
       </nav>
       <div class="tools">
         <button data-search aria-label="جست‌وجو"></button>
         <a class="secondary-button" href="#saved" aria-label="ذخیره‌ها"><span data-icon="save"></span><span>ذخیره‌ها</span></a>
+        <div class="user-area"></div>
       </div>
     </div>
   </header>
@@ -42,7 +48,7 @@
       <div><a class="brand" href="#home" aria-label="جنبش، صفحهٔ اصلی"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>جنبش</a><p>گالری فارسی قالب‌های وب و طرح‌های تعاملی</p></div>
       <div><h3>کتابخانه</h3><a href="#web">قالب‌های وب</a><a href="#motion">پس‌زمینه‌ها</a><a href="#dashboard">داشبوردها</a><a href="#parts">اجزای رابط</a><a href="#section">بخش‌های سایت</a></div>
       <div><h3>کشف طرح‌ها</h3><a href="#web?sort=popular">محبوب‌ترین‌ها</a><a href="#web?sort=new">تازه‌ترین‌ها</a><a href="#categories">همهٔ دسته‌ها</a><a href="#saved">ذخیره‌ها</a></div>
-      <div><h3>جنبش</h3><a href="#about">دربارهٔ جنبش</a><a href="#academy">آکادمی</a><a href="#faq">پرسش‌های متداول</a><a href="#sources">منابع عکس‌ها</a></div>
+      <div><h3>جنبش</h3><a href="#services">درخواست خدمات</a><a href="#edit">ویرایش با هوش مصنوعی</a><a href="#about">دربارهٔ جنبش</a><a href="#academy">آکادمی</a><a href="#faq">پرسش‌های متداول</a><a href="#sources">منابع عکس‌ها</a></div>
     </div>
   </footer>
 
@@ -51,16 +57,14 @@
     <div id="matches"></div>
   </dialog>
   <div class="toast" role="status" hidden></div>
-  <dialog class="demo-dialog" aria-labelledby="demo-title" aria-describedby="demo-description">
+  <dialog class="demo-dialog" aria-labelledby="demo-title">
     <div class="demo-header">
       <div><p class="demo-category"></p><h2 id="demo-title"></h2></div>
+      <a class="to-detail">جزئیات قالب ←</a>
       <form method="dialog"><button class="icon-button" aria-label="بستن دمو" autofocus>×</button></form>
     </div>
-    <div class="demo-stage" id="demo-stage"></div>
-    <div class="demo-footer">
-      <p id="demo-description"></p>
-      <div class="demo-controls" role="group" aria-label="کنترل‌های دمو"></div>
-    </div>
+    <div class="demo-host"></div>
   </dialog>
+  <dialog class="auth-dialog" aria-labelledby="auth-title"></dialog>
 </body>
 </html>

@@ -34,9 +34,11 @@ const photos = {
   "bakery": "1509440159596-0249088772ff"
 };
 
+categories['2d'] = 'دوبعدی';
 const samples = [];
 function template(id, title, labels, summary, headline, detail, action, fallback, style, kind = 'story') {
   const tags = labels.split(' ');
+  if (!tags.includes('3d')) tags.push('2d');
   samples.push({
     id, title, tags, category: tags[0], summary, cover: [headline, summary],
     detail: [action, detail], fallback, style, kind,
